@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and unpack source
         run: |
-          curl -fsSL -o /tmp/src.zip "https://muse.ai/files/1327506120455249/2288914461652998/yzjsvpkkxp9l7yvqcs32rniv/foamia_blocks_src.zip"
+          curl -fsSL -o /tmp/src.zip "https://muse.ai/files/1327506120455249/2246316656283810/5553zew32kpb4fbmfsc3a83h/foamia_blocks_src.zip"
           mkdir -p /tmp/src && cd /tmp/src && unzip -q /tmp/src.zip
           rsync -a --exclude='.git' --exclude='.github' /tmp/src/ ./
       - name: Commit source
