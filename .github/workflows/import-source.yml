@@ -1,0 +1,26 @@
+name: Import Foamia Blocks source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-source.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack source
+        run: |
+          curl -fsSL -o /tmp/src.zip "https://muse.ai/files/1327506120455249/2288914461652998/yzjsvpkkxp9l7yvqcs32rniv/foamia_blocks_src.zip"
+          mkdir -p /tmp/src && cd /tmp/src && unzip -q /tmp/src.zip
+          rsync -a --exclude='.git' --exclude='.github' /tmp/src/ ./
+      - name: Commit source
+        run: |
+          git config user.name "foamia-import"
+          git config user.email "import@foamia.local"
+          git add -A
+          git commit -m "Foamia Blocks source (PenguinMod-based editor, Foamia customization)" || echo "nothing to commit"
+          git push
