@@ -16,7 +16,7 @@ jobs:
         run: |
           curl -fsSL -o /tmp/src.zip "https://github.com/foamia-chat/foamia-blocks/releases/download/src-2026-12-08/foamia_blocks_src.zip"
           mkdir -p /tmp/src && cd /tmp/src && unzip -q /tmp/src.zip
-          rsync -a --exclude='.git' --exclude='.github' /tmp/src/ ./
+          rsync -a --exclude='.git' --exclude='.github' /tmp/src/ "$GITHUB_WORKSPACE/"
       - name: Commit source
         run: |
           git config user.name "foamia-import"
